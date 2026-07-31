@@ -1,0 +1,265 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background-color: #0f0f14;
+  color: #e0e0e0;
+  line-height: 1.6;
+  padding: 20px;
+}
+
+header {
+  max-width: 800px;
+  margin: 0 auto 30px;
+  text-align: center;
+}
+
+header h1 {
+  color: #fff;
+  margin-bottom: 6px;
+}
+
+header p {
+  color: #999;
+}
+
+main {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.example {
+  background-color: #1a1a22;
+  border: 1px solid #2a2a33;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.example h2 {
+  color: #a5b4fc;
+  margin-bottom: 6px;
+  font-size: 18px;
+}
+
+.example p {
+  color: #999;
+  font-size: 14px;
+  margin-bottom: 14px;
+}
+
+.box {
+  padding: 20px;
+  border-radius: 8px;
+  text-align: center;
+  font-weight: 600;
+  color: white;
+}
+
+/* ============================================================
+   EXAMPLE 1: Breakpoint color change
+   ============================================================ */
+.color-box {
+  background-color: #dc2626; /* default: mobile (< 480px) = red */
+}
+
+@media (min-width: 480px) {
+  .color-box {
+    background-color: #f59e0b; /* small tablets = orange */
+  }
+}
+
+@media (min-width: 768px) {
+  .color-box {
+    background-color: #4f46e5; /* tablets/small desktop = indigo */
+  }
+}
+
+@media (min-width: 1024px) {
+  .color-box {
+    background-color: #16a34a; /* desktop = green */
+  }
+}
+
+/* ============================================================
+   EXAMPLE 2: Responsive grid (mobile-first)
+   ============================================================ */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr; /* mobile: 1 column */
+  gap: 12px;
+}
+
+.grid-item {
+  background-color: #2a2a33;
+  padding: 20px;
+  text-align: center;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+@media (min-width: 600px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr); /* tablet: 2 columns */
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(4, 1fr); /* desktop: 4 columns */
+  }
+}
+
+/* ============================================================
+   EXAMPLE 3: Show/hide nav based on screen size
+   ============================================================ */
+.nav-demo {
+  background-color: #0f0f14;
+  padding: 14px;
+  border-radius: 6px;
+}
+
+.hamburger {
+  display: block;
+  font-size: 15px;
+}
+
+.full-nav {
+  display: none;
+}
+
+.full-nav a {
+  color: #a5b4fc;
+  text-decoration: none;
+  margin-right: 16px;
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  .hamburger {
+    display: none;
+  }
+  .full-nav {
+    display: block;
+  }
+}
+
+/* ============================================================
+   EXAMPLE 4: Orientation media query
+   ============================================================ */
+.orientation-box {
+  background-color: #6d28d9; /* default: landscape */
+}
+
+.orientation-box::after {
+  content: " (Landscape)";
+}
+
+@media (orientation: portrait) {
+  .orientation-box {
+    background-color: #be185d;
+  }
+  .orientation-box::after {
+    content: " (Portrait)";
+  }
+}
+
+/* ============================================================
+   EXAMPLE 5: Responsive typography
+   ============================================================ */
+.responsive-text {
+  font-size: 14px; /* mobile default */
+  color: #e0e0e0 !important;
+}
+
+@media (min-width: 480px) {
+  .responsive-text {
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 768px) {
+  .responsive-text {
+    font-size: 20px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .responsive-text {
+    font-size: 26px;
+  }
+}
+
+/* ============================================================
+   EXAMPLE 6: prefers-color-scheme
+   ============================================================ */
+.scheme-box {
+  background-color: #1e293b;
+  color: #f1f5f9;
+}
+
+@media (prefers-color-scheme: light) {
+  .scheme-box {
+    background-color: #f1f5f9;
+    color: #1e293b;
+    border: 1px solid #cbd5e1;
+  }
+}
+
+/* ============================================================
+   EXAMPLE 7: Combined min/max width range query
+   ============================================================ */
+.range-box {
+  background-color: #374151; /* default: outside range */
+}
+
+@media (min-width: 600px) and (max-width: 900px) {
+  .range-box {
+    background-color: #ea580c; /* highlighted only in this range */
+  }
+}
+
+/* ============================================================
+   EXAMPLE 8: Print media query
+   ============================================================ */
+.print-box {
+  background-color: #0891b2;
+}
+
+@media print {
+  .print-box {
+    display: none;
+  }
+
+  body {
+    background: white;
+    color: black;
+  }
+
+  .example {
+    border: 1px solid #ccc;
+    background: white;
+    color: black;
+  }
+}
+
+/* ============================================================
+   GENERAL PAGE-LEVEL RESPONSIVE ADJUSTMENTS
+   ============================================================ */
+@media (max-width: 480px) {
+  body {
+    padding: 12px;
+  }
+
+  header h1 {
+    font-size: 22px;
+  }
+
+  .example {
+    padding: 14px;
+  }
+}

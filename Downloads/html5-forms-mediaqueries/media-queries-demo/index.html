@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Media Queries Examples</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <h1>Media Queries Examples</h1>
+    <p>Resize the browser window to see each example respond.</p>
+  </header>
+
+  <main>
+
+    <!-- EXAMPLE 1: Responsive background color by breakpoint -->
+    <section class="example" id="example1">
+      <h2>1. Breakpoint Color Change</h2>
+      <p>Background color changes at 480px, 768px, and 1024px widths.</p>
+      <div class="box color-box">Resize me!</div>
+    </section>
+
+    <!-- EXAMPLE 2: Responsive grid layout (mobile-first) -->
+    <section class="example">
+      <h2>2. Responsive Grid (Mobile-First)</h2>
+      <p>1 column on mobile, 2 on tablet, 4 on desktop.</p>
+      <div class="grid">
+        <div class="grid-item">1</div>
+        <div class="grid-item">2</div>
+        <div class="grid-item">3</div>
+        <div class="grid-item">4</div>
+      </div>
+    </section>
+
+    <!-- EXAMPLE 3: Hide/show navigation for mobile vs desktop -->
+    <section class="example">
+      <h2>3. Show/Hide Elements</h2>
+      <p>A hamburger label shows on mobile; a full nav bar shows on desktop.</p>
+      <div class="nav-demo">
+        <span class="hamburger">☰ Menu (mobile only)</span>
+        <nav class="full-nav">
+          <a href="#">Home</a>
+          <a href="#">About</a>
+          <a href="#">Contact</a>
+          <a href="#">Services</a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- EXAMPLE 4: Orientation-based layout -->
+    <section class="example">
+      <h2>4. Orientation Media Query</h2>
+      <p>Detects portrait vs landscape orientation (try rotating a device, or resize window height vs width).</p>
+      <div class="box orientation-box">Orientation-aware box</div>
+    </section>
+
+    <!-- EXAMPLE 5: Font-size scaling across breakpoints -->
+    <section class="example">
+      <h2>5. Responsive Typography</h2>
+      <p class="responsive-text">This text scales its font-size based on screen width.</p>
+    </section>
+
+    <!-- EXAMPLE 6: prefers-color-scheme (dark/light mode) -->
+    <section class="example">
+      <h2>6. prefers-color-scheme</h2>
+      <p>This card flips colors automatically based on your OS/browser dark-mode setting.</p>
+      <div class="box scheme-box">Try toggling your system dark mode</div>
+    </section>
+
+    <!-- EXAMPLE 7: min and max width combined (range query) -->
+    <section class="example">
+      <h2>7. Combined Min/Max Width Range</h2>
+      <p>This box is only highlighted when width is between 600px and 900px.</p>
+      <div class="box range-box">600px – 900px range highlight</div>
+    </section>
+
+    <!-- EXAMPLE 8: Print media query -->
+    <section class="example">
+      <h2>8. Print Media Query</h2>
+      <p>This note disappears when you print the page (try Ctrl+P / Cmd+P print preview).</p>
+      <div class="box print-box">Visible on screen — hidden when printed</div>
+    </section>
+
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HTML5 Input Forms Demo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <h1>HTML5 Input Forms Demo</h1>
+    <p>Every use case below is driven by a JS event listener — try each field.</p>
+  </header>
+
+  <main>
+    <form id="demoForm" novalidate>
+
+      <!-- USE CASE 1: Live character counter on text input -->
+      <fieldset>
+        <legend>1. Text Input — Live Character Counter</legend>
+        <label for="username">Username (max 15 chars)</label>
+        <input type="text" id="username" name="username" maxlength="15" placeholder="Enter username" />
+        <span id="charCount" class="hint">0 / 15</span>
+      </fieldset>
+
+      <!-- USE CASE 2: Real-time email format validation -->
+      <fieldset>
+        <legend>2. Email Input — Real-Time Validation</legend>
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" />
+        <span id="emailStatus" class="hint"></span>
+      </fieldset>
+
+      <!-- USE CASE 3: Password strength + confirm-password matching -->
+      <fieldset>
+        <legend>3. Password Input — Strength Meter &amp; Confirm Match</legend>
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="Enter password" />
+        <span id="strengthMeter" class="hint"></span>
+
+        <label for="confirmPassword">Confirm Password</label>
+        <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Re-enter password" />
+        <span id="matchStatus" class="hint"></span>
+      </fieldset>
+
+      <!-- USE CASE 4: Number input with min/max + step, live validation -->
+      <fieldset>
+        <legend>4. Number Input — Age Validation (18–60)</legend>
+        <label for="age">Age</label>
+        <input type="number" id="age" name="age" min="18" max="60" step="1" placeholder="Enter age" />
+        <span id="ageStatus" class="hint"></span>
+      </fieldset>
+
+      <!-- USE CASE 5: Range slider with live value display -->
+      <fieldset>
+        <legend>5. Range Input — Live Value Display</legend>
+        <label for="volume">Volume</label>
+        <input type="range" id="volume" name="volume" min="0" max="100" value="50" />
+        <span id="volumeValue" class="hint">50</span>
+      </fieldset>
+
+      <!-- USE CASE 6: Date input with future-date validation -->
+      <fieldset>
+        <legend>6. Date Input — Must Be a Future Date</legend>
+        <label for="eventDate">Event Date</label>
+        <input type="date" id="eventDate" name="eventDate" />
+        <span id="dateStatus" class="hint"></span>
+      </fieldset>
+
+      <!-- USE CASE 7: Color picker with live preview swatch -->
+      <fieldset>
+        <legend>7. Color Input — Live Preview Swatch</legend>
+        <label for="favColor">Favorite Color</label>
+        <input type="color" id="favColor" name="favColor" value="#4f46e5" />
+        <span id="colorSwatch" class="swatch"></span>
+        <span id="colorValue" class="hint">#4f46e5</span>
+      </fieldset>
+
+      <!-- USE CASE 8: Tel input with pattern validation (formats as you type) -->
+      <fieldset>
+        <legend>8. Tel Input — 10-Digit Phone Validation</legend>
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" name="phone" placeholder="9876543210" pattern="[0-9]{10}" />
+        <span id="phoneStatus" class="hint"></span>
+      </fieldset>
+
+      <!-- USE CASE 9: Checkbox group — enable submit only if terms accepted -->
+      <fieldset>
+        <legend>9. Checkbox — Enable Submit Only After Accepting Terms</legend>
+        <label class="checkbox-label">
+          <input type="checkbox" id="terms" name="terms" />
+          I agree to the Terms and Conditions
+        </label>
+      </fieldset>
+
+      <!-- USE CASE 10: Radio buttons — show/hide a field based on selection -->
+      <fieldset>
+        <legend>10. Radio Buttons — Conditional Field Display</legend>
+        <label class="radio-label">
+          <input type="radio" name="contactPref" value="email" checked /> Contact via Email
+        </label>
+        <label class="radio-label">
+          <input type="radio" name="contactPref" value="phone" /> Contact via Phone
+        </label>
+        <div id="conditionalField" class="conditional hidden">
+          <label for="altPhone">Enter phone number for contact</label>
+          <input type="tel" id="altPhone" name="altPhone" placeholder="9876543210" />
+        </div>
+      </fieldset>
+
+      <!-- USE CASE 11: File input — show selected file name and size -->
+      <fieldset>
+        <legend>11. File Input — Show File Name &amp; Size</legend>
+        <label for="resume">Upload Resume</label>
+        <input type="file" id="resume" name="resume" accept=".pdf,.doc,.docx" />
+        <span id="fileInfo" class="hint"></span>
+      </fieldset>
+
+      <!-- USE CASE 12: Search input — debounced live filtering -->
+      <fieldset>
+        <legend>12. Search Input — Debounced Live Filter</legend>
+        <label for="skillSearch">Search Skills</label>
+        <input type="search" id="skillSearch" name="skillSearch" placeholder="Type to filter..." />
+        <ul id="skillList">
+          <li>HTML5</li>
+          <li>CSS3</li>
+          <li>JavaScript</li>
+          <li>React</li>
+          <li>Spring Boot</li>
+          <li>Java</li>
+          <li>SQL</li>
+          <li>Git</li>
+        </ul>
+      </fieldset>
+
+      <!-- USE CASE 13: Textarea — live word count -->
+      <fieldset>
+        <legend>13. Textarea — Live Word Count</legend>
+        <label for="bio">Short Bio</label>
+        <textarea id="bio" name="bio" rows="4" placeholder="Tell us about yourself..."></textarea>
+        <span id="wordCount" class="hint">0 words</span>
+      </fieldset>
+
+      <div class="form-actions">
+        <button type="submit" id="submitBtn" disabled>Submit</button>
+        <button type="reset" id="resetBtn">Reset</button>
+      </div>
+
+      <p id="formStatus" class="hint"></p>
+    </form>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
